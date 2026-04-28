@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GRIET Campus Connect - Smart Campus Management System</title>
+  <meta name="description" content="One platform for all your GRIET college needs — complaints, events, clubs, and communication.">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #f0f7ff;
+      --fg: #0f2132;
+      --card: #ffffff;
+      --primary: #1184d8;
+      --primary-light: rgba(17,132,216,0.1);
+      --primary-fg: #fff;
+      --secondary: #dff0ff;
+      --muted: #6b7f94;
+      --accent: #0fa4c4;
+      --accent-light: rgba(15,164,196,0.1);
+      --border: #c4daf0;
+      --destructive: #e53e3e;
+      --surface: #ffffff;
+      --radius: 0.75rem;
+      --shadow: 0 4px 24px -4px rgba(17,132,216,0.1);
+      --shadow-hover: 0 10px 36px -8px rgba(17,132,216,0.22);
+      --hero-gradient: linear-gradient(135deg, #1184d8, #0fa4c4);
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--fg); -webkit-font-smoothing: antialiased; }
+    h1,h2,h3,h4,h5,h6 { font-family: 'Space Grotesk', system-ui, sans-serif; }
+    a { text-decoration: none; color: inherit; }
+    button { cursor: pointer; border: none; background: none; font-family: inherit; }
+    ul { list-style: none; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+   
+    /* ===== NAVBAR ===== */
+    .navbar { position: fixed; top: 0; left: 0; right: 0; z-index: 50; background: rgba(255,255,255,0.85); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); }
+    .navbar .container {max-width:100%;margin:0; padding:0 10px; display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .navbar-brand { display: flex; align-items: center; gap: 0.5rem; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.2rem; color: var(--fg);margin-right:auto; }
+    .navbar-brand svg { color: var(--primary); }
+    .nav-links { display: flex; align-items: center; gap: 2rem; }
+    .nav-links a { font-size: 0.875rem; font-weight: 500; color: var(--muted); transition: color 0.2s; }
+    .nav-links a:hover { color: var(--primary); }
+    .btn-primary { background: var(--primary); color: var(--primary-fg); padding: 0.5rem 1.25rem; border-radius: var(--radius); font-size: 0.875rem; font-weight: 600; box-shadow: 0 4px 12px rgba(17,132,216,0.2); transition: transform 0.2s, box-shadow 0.2s; }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(17,132,216,0.3); }
+    .btn-secondary { background: var(--secondary); color: var(--fg); padding: 0.6rem 2rem; border-radius: var(--radius); font-size: 1rem; font-weight: 600; transition: transform 0.2s; }
+    .btn-secondary:hover { transform: translateY(-1px); }
+    .hamburger { display: none; font-size: 1.5rem; color: var(--fg); }
+    .mobile-menu { display: none; background: var(--surface); border-bottom: 1px solid var(--border); padding: 1rem 1.5rem; }
+    .mobile-menu.open { display: flex; flex-direction: column; gap: 0.75rem; }
+    .mobile-menu a, .mobile-menu button { font-size: 0.875rem; color: var(--muted); text-align: left; font-weight: 500; }
+
+    /* ===== HERO ===== */
+    .hero { padding: 7rem 0 5rem; position: relative; overflow: hidden; text-align: center; }
+    .hero::before { content: ''; position: absolute; top: -160px; right: -160px; width: 500px; height: 500px; border-radius: 50%; background: rgba(17,132,216,0.05); filter: blur(60px); z-index: -1; }
+    .hero::after { content: ''; position: absolute; bottom: -160px; left: -160px; width: 400px; height: 400px; border-radius: 50%; background: rgba(15,164,196,0.05); filter: blur(60px); z-index: -1; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.375rem 1rem; border-radius: 9999px; background: var(--primary-light); color: var(--primary); font-size: 0.875rem; font-weight: 500; margin-bottom: 1.5rem; }
+    .hero h1 { font-size: clamp(2.2rem, 5vw, 3.75rem); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 1rem; }
+    .hero h1 span { background: var(--hero-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .hero .subtitle { font-size: 1.15rem; color: var(--muted); margin-bottom: 0.75rem; max-width: 600px; margin-left: auto; margin-right: auto; }
+    .hero .warning { font-size: 0.85rem; color: var(--destructive); font-weight: 500; opacity: 0.8; max-width: 540px; margin: 0 auto 2rem; }
+
+    /* ===== SECTIONS SHARED ===== */
+    .section { padding: 5rem 0; }
+    .section-surface { background: var(--surface); }
+    .section-alt { background: rgba(17,132,216,0.03); }
+    .section-header { text-align: center; margin-bottom: 3.5rem; }
+    .section-header h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 700; margin-bottom: 1rem; }
+    .section-header p { color: var(--muted); font-size: 1.1rem; max-width: 640px; margin: 0 auto; }
+
+    /* ===== CARD GRID ===== */
+    .card-grid { display: grid; gap: 1.5rem; max-width: 1100px; margin: 0 auto; }
+    .card-grid-2 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    .card-grid-3 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    .card-grid-4 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 1rem; padding: 1.75rem; box-shadow: var(--shadow); transition: transform 0.25s, box-shadow 0.25s; }
+    .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+    .card-icon { width: 3rem; height: 3rem; border-radius: 0.75rem; display: flex; align-items: center; justify-content: center; margin-bottom: 1.25rem; }
+    .card-icon-primary { background: var(--primary-light); color: var(--primary); }
+    .card-icon-accent { background: var(--accent-light); color: var(--accent); }
+    .card h3 { font-size: 1.2rem; font-weight: 600; margin-bottom: 0.5rem; }
+    .card p { font-size: 0.875rem; color: var(--muted); line-height: 1.6; }
+    .card-link { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; font-weight: 500; color: var(--primary); margin-top: 1.25rem; }
+    .card-link:hover { text-decoration: underline; }
+
+    /* ===== HOW IT WORKS ===== */
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 2rem; max-width: 900px; margin: 0 auto; text-align: center; }
+    .step-num { width: 4rem; height: 4rem; border-radius: 50%; background: var(--primary); color: var(--primary-fg); display: flex; align-items: center; justify-content: center; margin: 0 auto 1.25rem; font-family: 'Space Grotesk', sans-serif; font-size: 1.25rem; font-weight: 700; box-shadow: 0 4px 12px rgba(17,132,216,0.3); }
+    .step h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.5rem; }
+    .step p { font-size: 0.85rem; color: var(--muted); }
+
+    /* ===== ROLES ===== */
+    .role-card ul { margin-top: 1rem; display: flex; flex-direction: column; gap: 0.5rem; }
+    .role-card li { font-size: 0.85rem; color: var(--muted); display: flex; align-items: flex-start; gap: 0.5rem; }
+    .role-dot { width: 6px; height: 6px; border-radius: 50%; margin-top: 6px; flex-shrink: 0; }
+
+    /* ===== CTA ===== */
+    .cta-box { max-width: 800px; margin: 0 auto; text-align: center; border-radius: 1rem; padding: 3rem 2rem; background: var(--hero-gradient); border: 1px solid var(--border); box-shadow: var(--shadow-hover); }
+    .cta-box h2 { color: #fff; font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 700; margin-bottom: 1rem; }
+    .cta-box p { color: rgba(255,255,255,0.8); font-size: 1.1rem; max-width: 540px; margin: 0 auto 2rem; }
+
+    /* ===== LOCATION ===== */
+    .map-placeholder { min-height: 320px; border-radius: 1rem; border: 2px dashed var(--border); background: var(--secondary); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 2rem; }
+    .map-placeholder h3 { font-size: 1.4rem; font-weight: 600; margin: 1rem 0 0.75rem; }
+    .map-placeholder p { color: var(--muted); max-width: 500px; margin-bottom: 1rem; }
+
+    /* ===== FOOTER ===== */
+    footer { background: var(--card); border-top: 1px solid var(--border); padding: 3rem 0 1.5rem; }
+    .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; margin-bottom: 2rem; }
+    .footer-brand { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.1rem; display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem; }
+    .footer-brand svg { color: var(--primary); }
+    footer h4 { font-family: 'Space Grotesk', sans-serif; font-weight: 600; margin-bottom: 0.75rem; }
+    footer p, footer a { font-size: 0.85rem; color: var(--muted); }
+    footer a:hover { color: var(--primary); }
+    .footer-links { display: flex; flex-direction: column; gap: 0.5rem; }
+    .footer-bottom { border-top: 1px solid var(--border); padding-top: 1.5rem; text-align: center; font-size: 0.75rem; color: var(--muted); }
+
+    /* ===== SVG ICON HELPER ===== */
+    .icon-svg { width: 24px; height: 24px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: block; }
+      .hero { padding: 6rem 0 3rem; }
+      .card-grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .steps { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 480px) {
+      .card-grid-4 { grid-template-columns: 1fr; }
+      .card-grid-3 { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: 1fr; }
+    }
+
+    /* ===== FADE-IN ANIMATION ===== */
+    .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar">
+  <div class="container">
+    <a href="#" class="navbar-brand">
+      <svg class="icon-svg" viewBox="0 0 24 24" style="width:28px;height:28px;color:var(--primary)"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1 4 3 6 3s6-2 6-3v-5"/></svg>
+      GRIET Campus Connect
+    </a>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <button class="btn-primary" onclick="goToLogin()">Sign In</button>
+    </div>
+    <button class="hamburger" onclick="document.getElementById('mobileMenu').classList.toggle('open')">☰</button>
+  </div>
+  <div id="mobileMenu" class="mobile-menu">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+    <button class="btn-primary" style="width:fit-content;margin-top:0.5rem" onclick="goToLogin()">Sign In</button>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section id="home" class="hero">
+  <div class="container">
+    <div class="fade-in">
+      <span class="hero-badge">🎓 Built for GRIET Campus</span>
+    </div>
+    <h1 class="fade-in">GRIET <span>Campus Connect</span></h1>
+    <p class="subtitle fade-in">One platform for all your college needs</p>
+    <p class="warning fade-in">This platform is exclusively intended for students, faculty, and staff of GRIET. Unauthorized access is not permitted.</p>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section id="about" class="section section-surface">
+  <div class="container">
+    <div class="section-header fade-in">
+      <h2>About GRIET Campus Connect</h2>
+      <p>Streamlining communication and campus services across GRIET through one central platform.</p>
+    </div>
+    <div class="card-grid card-grid-3">
+      <div class="card fade-in" style="text-align:center">
+        <div class="card-icon card-icon-primary" style="margin:0 auto 1.25rem">
+          <svg class="icon-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg>
+        </div>
+        <h3>Centralized Platform</h3>
+        <p>One hub for all GRIET campus activities — complaints, events, clubs, and more.</p>
+      </div>
+      <div class="card fade-in" style="text-align:center">
+        <div class="card-icon card-icon-primary" style="margin:0 auto 1.25rem">
+          <svg class="icon-svg" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </div>
+        <h3>Full Transparency</h3>
+        <p>Track every request and action with clear status updates and accountability.</p>
+      </div>
+      <div class="card fade-in" style="text-align:center">
+        <div class="card-icon card-icon-primary" style="margin:0 auto 1.25rem">
+          <svg class="icon-svg" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </div>
+        <h3>Built for Everyone</h3>
+        <p>Designed for students, faculty, and administration to collaborate better.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== QUICK ACCESS ===== -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header fade-in">
+      <h2>Quick Access</h2>
+      <p>Fast links to the most-used campus platforms in one place.</p>
+    </div>
+    <div class="card-grid card-grid-4">
+      <a href="https://www.griet.ac.in/" target="_blank" class="card fade-in">
+        <div class="card-icon card-icon-primary"><svg class="icon-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+        <h3>Official Website</h3>
+        <p>Visit the main GRIET website for institutional updates and information.</p>
+        <span class="card-link">Open Link →</span>
+      </a>
+      <a href="https://www.webprosindia.com/Gokaraju/" target="_blank" class="card fade-in">
+        <div class="card-icon card-icon-primary"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1 4 3 6 3s6-2 6-3v-5"/></svg></div>
+        <h3>ECAP</h3>
+        <p>Access academic services, student records,attendence and daily campus workflows.</p>
+        <span class="card-link">Open Link →</span>
+      </a>
+      <a href="https://www.griet.in/gcap/" target="_blank" class="card fade-in">
+        <div class="card-icon card-icon-primary"><svg class="icon-svg" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+        <h3>GCAP</h3>
+        <p>Explore internal campus tools, notices, and administrative resources.</p>
+        <span class="card-link">Open Link →</span>
+      </a>
+      <a href="https://grietstudysphere.vercel.app/" target="_blank" class="card fade-in">
+        <div class="card-icon card-icon-primary"><svg class="icon-svg" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><path d="M3 9h18M9 21V9"/></svg></div>
+        <h3>Student Portal</h3>
+        <p>Open your student services hub for study resources,notesand previous sem papers.</p>
+        <span class="card-link">Open Link →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FEATURES ===== -->
+<section id="features" class="section">
+  <div class="container">
+    <div class="section-header fade-in">
+      <h2>Powerful Features</h2>
+      <p>Everything you need to run a smarter, more connected GRIET campus.</p>
+    </div>
+    <div class="card-grid card-grid-3">
+      <div class="card fade-in">
+        <div class="card-icon card-icon-primary"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+        <h3>Complaint Management</h3>
+        <p>Raise, track, and resolve complaints with full status visibility — Pending, In Progress, Resolved.</p>
+      </div>
+      <div class="card fade-in">
+        <div class="card-icon card-icon-primary"><svg class="icon-svg" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+        <h3>Event Management</h3>
+        <p>Browse upcoming events, register instantly, and keep track of all your campus happenings.</p>
+      </div>
+      <div class="card fade-in">
+        <div class="card-icon card-icon-primary"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <h3>Club Management</h3>
+        <p>Join clubs, explore activities, and stay updated with the latest club news and announcements.</p>
+      </div>
+      <div class="card fade-in">
+        <div class="card-icon card-icon-primary"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <h3>Role-Based Access</h3>
+        <p>Separate dashboards and permissions for Students, Faculty, HODs, and Administrators.</p>
+      </div>
+      <div class="card fade-in">
+        <div class="card-icon card-icon-primary"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
+        <h3>Notification System</h3>
+        <p>Get real-time updates on complaints, events, and important campus announcements.</p>
+      </div>
+      <div class="card fade-in">
+        <div class="card-icon card-icon-primary"><svg class="icon-svg" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+        <h3>Dashboard & Analytics</h3>
+        <p>Visual overview of complaints, events, club activities, and system-wide metrics.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ACADEMIC RESOURCES ===== -->
+<div class="card-grid card-grid-4">
+
+  <a href="https://www.griet.ac.in/academic_calendar.php" target="_blank" rel="noopener noreferrer" class="card fade-in" style="text-decoration: none; color: inherit;">
+    <div class="card-icon card-icon-accent">
+      <svg class="icon-svg" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+    </div>
+    <h3>Academic Calendar</h3>
+    <p>Check semester milestones, holidays, and institutional schedules.</p>
+    <span class="card-link">View Resource →</span>
+  </a>
+
+  <a href="https://www.griet.ac.in/syllabus.php" target="_blank" class="card fade-in" style="text-decoration: none; color: inherit;">
+    <div class="card-icon card-icon-accent">
+      <svg class="icon-svg" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+    </div>
+    <h3>Syllabus</h3>
+    <p>Browse course-wise syllabus and subject outlines for each semester.</p>
+    <span class="card-link">View Resource →</span>
+  </a>
+
+  <a href="http://www.exambranch.griet.ac.in/" target="_blank" class="card fade-in" style="text-decoration: none; color: inherit;">
+    <div class="card-icon card-icon-accent">
+      <svg class="icon-svg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+    </div>
+    <h3>Exam Timetable</h3>
+    <p>Stay updated on upcoming exam dates, slots, and room details.</p>
+    <span class="card-link">View Resource →</span>
+  </a>
+
+  <a href="https://gradesresults.griet.in/" target="_blank" class="card fade-in" style="text-decoration: none; color: inherit;">
+    <div class="card-icon card-icon-accent">
+      <svg class="icon-svg" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+    </div>
+    <h3>Results</h3>
+    <p>View academic performance updates and published examination results.</p>
+    <span class="card-link">View Resource →</span>
+  </a>
+
+</div>
+
+<!-- ===== HOW IT WORKS ===== -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header fade-in">
+      <h2>How It Works</h2>
+      <p>Get started in four simple steps.</p>
+    </div>
+    <div class="steps">
+      <div class="step fade-in"><div class="step-num">1</div><h3>Sign In</h3><p>Log in with your campus credentials</p></div>
+      <div class="step fade-in"><div class="step-num">2</div><h3>Access Dashboard</h3><p>View your role-based dashboard</p></div>
+      <div class="step fade-in"><div class="step-num">3</div><h3>Take Action</h3><p>Raise complaints, join events & clubs</p></div>
+      <div class="step fade-in"><div class="step-num">4</div><h3>Track Updates</h3><p>Monitor status and get notified</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ROLES ===== -->
+<section class="section">
+  <div class="container">
+    <div class="section-header fade-in">
+      <h2>Role-Based Access</h2>
+      <p>Each user gets a tailored experience with specific permissions and tools.</p>
+    </div>
+    <div class="card-grid card-grid-4">
+      <div class="card role-card fade-in">
+        <div class="card-icon card-icon-primary"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1 4 3 6 3s6-2 6-3v-5"/></svg></div>
+        <h3>Student</h3>
+        <ul><li><span class="role-dot" style="background:var(--primary)"></span>Raise complaints</li><li><span class="role-dot" style="background:var(--primary)"></span>Join events & clubs</li><li><span class="role-dot" style="background:var(--primary)"></span>View updates & notifications</li></ul>
+      </div>
+      <div class="card role-card fade-in">
+        <div class="card-icon card-icon-accent"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+        <h3>Faculty</h3>
+        <ul><li><span class="role-dot" style="background:var(--accent)"></span>Manage complaints</li><li><span class="role-dot" style="background:var(--accent)"></span>Handle student issues</li><li><span class="role-dot" style="background:var(--accent)"></span>Post announcements</li></ul>
+      </div>
+      <div class="card role-card fade-in">
+        <div class="card-icon" style="background:var(--secondary);color:var(--fg)"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+        <h3>HOD</h3>
+        <ul><li><span class="role-dot" style="background:var(--fg)"></span>Monitor activities</li><li><span class="role-dot" style="background:var(--fg)"></span>Oversee departments</li><li><span class="role-dot" style="background:var(--fg)"></span>Review reports</li></ul>
+      </div>
+      <div class="card role-card fade-in">
+        <div class="card-icon" style="background:#e8ecf0;color:var(--fg)"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <h3>Admin</h3>
+        <ul><li><span class="role-dot" style="background:var(--fg)"></span>Full system control</li><li><span class="role-dot" style="background:var(--fg)"></span>Manage users & data</li><li><span class="role-dot" style="background:var(--fg)"></span>System configuration</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SOCIAL MEDIA ===== -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header fade-in">
+      <h2>Social Media</h2>
+      <p>Stay connected with GRIET across official social channels.</p>
+    </div>
+    <div class="card-grid card-grid-2" style="max-width:800px">
+      <a href="https://www.linkedin.com/school/gokarajurangarajuinstituteofengineeringandtechnology/?originalSubdomain=in" target="_blank" class="card fade-in">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem">
+          <div class="card-icon card-icon-primary"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></div>
+          <span style="color:var(--muted);font-size:1.1rem">↗</span>
+        </div>
+        <h3>LinkedIn</h3>
+        <p>Follow professional updates, collaborations, and campus achievements.</p>
+      </a>
+      <a href="https://www.instagram.com/griet_official/" target="_blank" class="card fade-in">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem">
+          <div class="card-icon card-icon-primary"><svg class="icon-svg" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></div>
+          <span style="color:var(--muted);font-size:1.1rem">↗</span>
+        </div>
+        <h3>Instagram</h3>
+        <p>Catch campus moments, events, and student life highlights.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== LOCATION ===== -->
+<section id="contact" class="section">
+  <div class="container">
+    <div class="section-header fade-in">
+      <h2>Location</h2>
+      <p>Find GRIET campus easily using Google Maps.</p>
+    </div>
+
+    <div style="max-width:700px;margin:0 auto;border-radius:1.5rem;border:1px solid var(--border);background:var(--card);padding:1rem;box-shadow:var(--shadow)" class="fade-in">
+
+      <a href="https://www.google.com/maps?q=17.52086760012143, 78.36714786132498"
+   target="_blank" rel="noopener noreferrer"
+   style="display:block;border-radius:1rem;overflow:hidden;">
+        <div style="display:flex;justify-content:center;">
+        <img src="pics/4.png"
+            alt="GRIET Location Map"
+            style="width:500px;height:300px;border-radius:1rem;">
+      </div>
+      </a>
+
+      <div style="padding:1rem 0.5rem;">
+        <h3>Gokaraju Rangaraju Institute of Engineering and Technology</h3>
+        <p>Bachupally, Hyderabad, Telangana</p>
+        <a href="https://www.google.com/maps/place/Gokaraju+Rangaraju+Institute+of+Engineering+and+Technology"
+           target="_blank" rel="noopener noreferrer"
+           class="card-link">
+          View Directions →
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="section section-surface">
+  <div class="container">
+    <div class="cta-box fade-in">
+      <h2>Get started with GRIET Campus Connect today</h2>
+      <p>Join a single platform built for students, faculty, and campus administrators.</p>
+      <button class="btn-secondary" onclick="goToLogin()">Sign In →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <svg class="icon-svg" viewBox="0 0 24 24" style="width:24px;height:24px;color:var(--primary)"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1 4 3 6 3s6-2 6-3v-5"/></svg>
+          GRIET Campus Connect
+        </div>
+        <p>A smart college management hub for communication, academics, and student services.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <div class="footer-links">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+      <div>
+        <h4>Contact Info</h4>
+        <p style="margin-bottom:0.5rem">Email: support@griet.edu</p>
+        <p>Phone: +91 98765 43210</p>
+      </div>
+    </div>
+    <div class="footer-bottom">© <span id="year"></span> GRIET Campus Connect. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+  // Year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Scroll fade-in animation
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Close mobile menu on link click
+  document.querySelectorAll('#mobileMenu a, #mobileMenu button').forEach(el => {
+    el.addEventListener('click', () => document.getElementById('mobileMenu').classList.remove('open'));
+  });
+  function goToLogin() {
+    window.location.href = "index.html";
+ }
+</script>
+</body>
+</html>

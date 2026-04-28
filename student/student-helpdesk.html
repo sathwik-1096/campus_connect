@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Campus Connect - Help Desk</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+body{
+margin:0;
+font-family:'Poppins', sans-serif;
+background:#f4f6f9;
+}
+
+/* ================= SIDEBAR ================= */
+
+.sidebar{
+width:240px;
+height:100vh;
+background:linear-gradient(180deg,#0f172a,#1e293b);
+color:white;
+position:fixed;
+top:0;
+left:0;
+display:flex;
+flex-direction:column;
+justify-content:space-between;
+transition:0.3s;
+}
+
+.sidebar.collapsed{ width:80px; }
+
+.sidebar.collapsed .logo-text,
+.sidebar.collapsed .nav-link span,
+.sidebar.collapsed .profile-info,
+.sidebar.collapsed .logout span{
+display:none;
+}
+
+.sidebar.collapsed .nav-link{
+justify-content:center;
+}
+
+.sidebar-top{
+padding:20px 15px;
+}
+
+.logo-container{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:25px;
+}
+
+.logo-section{
+display:flex;
+align-items:center;
+gap:12px;
+}
+
+.logo-icon{
+background:#2563eb;
+padding:14px 10px;
+border-radius:10px;
+}
+
+.logo-text h3{margin:0;font-size:16px;}
+.logo-text p{margin:0;font-size:12px;color:#94a3b8;}
+
+.sidebar-toggle{
+cursor:pointer;
+font-size:18px;
+padding:6px;
+}
+
+.menu{
+display:flex;
+flex-direction:column;
+gap:8px;
+}
+
+.nav-link{
+display:flex;
+align-items:center;
+gap:12px;
+padding:10px 12px;
+border-radius:8px;
+color:#cbd5e1;
+text-decoration:none;
+}
+
+.nav-link:hover,
+.nav-link.active{
+background:#1e3a8a;
+color:white;
+}
+
+/* ================= BOTTOM ================= */
+
+.sidebar-bottom{
+padding:15px;
+border-top:1px solid rgba(255,255,255,0.1);
+}
+
+.profile{
+display:flex;
+align-items:center;
+gap:10px;
+margin-bottom:12px;
+}
+
+.profile-circle{
+width:36px;
+height:36px;
+border-radius:50%;
+background:#14b8a6;
+display:flex;
+align-items:center;
+justify-content:center;
+font-weight:bold;
+}
+
+.profile-info p{
+margin:0;
+font-size:12px;
+color:#94a3b8;
+}
+
+.logout{
+display:flex;
+align-items:center;
+gap:8px;
+cursor:pointer;
+color:#cbd5e1;
+}
+
+.logout:hover{
+color:#f87171;
+}
+
+/* ================= TOPBAR ================= */
+
+.topbar{
+position:fixed;
+left:240px;
+right:0;
+top:0;
+height:60px;
+background:white;
+display:flex;
+align-items:center;
+padding:0 20px;
+box-shadow:0 2px 6px rgba(0,0,0,0.05);
+transition:0.3s;
+}
+
+.topbar.collapsed{
+left:80px;
+}
+
+/* ================= MAIN ================= */
+
+.main{
+margin-left:240px;
+margin-top:35px;
+padding:20px 30px 30px 30px;
+transition:0.3s;
+}
+
+.main.collapsed{
+margin-left:80px;
+}
+
+/* HEADER */
+
+.helpdesk-header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:15px;
+}
+
+.helpdesk-header h2{
+margin:0;
+margin-bottom:2px;
+}
+
+.helpdesk-header p{
+margin:0;
+font-size:14px;
+color:#64748b;
+}
+
+.ask-btn{
+background:linear-gradient(135deg,#2563eb,#1e40af);
+color:white;
+border:none;
+padding:10px 16px;
+border-radius:10px;
+cursor:pointer;
+}
+
+/* FORM */
+
+.query-form{
+background:white;
+padding:25px;
+border-radius:14px;
+box-shadow:0 6px 20px rgba(0,0,0,0.05);
+margin-bottom:25px;
+}
+
+.hidden{
+display:none;
+}
+
+.form-header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:15px;
+}
+
+.cancel-btn{
+background:#2563eb;
+color:white;
+border:none;
+padding:8px 14px;
+border-radius:10px;
+cursor:pointer;
+}
+
+textarea{
+width:100%;
+padding:12px;
+border-radius:10px;
+border:1px solid #d1d5db;
+background:#f9fafb;
+min-height:120px;
+resize:none;
+}
+
+.submit-btn{
+margin-top:15px;
+background:linear-gradient(135deg,#2563eb,#1e40af);
+color:white;
+border:none;
+padding:12px 20px;
+border-radius:12px;
+cursor:pointer;
+}
+
+/* QUERY CARD */
+
+.query-card{
+background:#ffffff;
+padding:20px;
+border-radius:16px;
+box-shadow:0 4px 12px rgba(0,0,0,0.05);
+margin-bottom:20px;
+}
+
+.query-footer{
+margin-top:10px;
+font-size:12px;
+color:#64748b;
+display:flex;
+gap:15px;
+}
+.query-card{
+background:white;
+padding:18px;
+border-radius:14px;
+box-shadow:0 4px 12px rgba(0,0,0,0.05);
+margin-bottom:18px;
+display:flex;
+gap:15px;
+align-items:flex-start;
+}
+
+.query-icon{
+background:#dbeafe;
+padding:12px;
+border-radius:12px;
+color:#2563eb;
+font-size:18px;
+}
+
+.query-content{
+flex:1;
+}
+
+.query-meta{
+display:flex;
+gap:12px;
+align-items:center;
+font-size:13px;
+color:#64748b;
+margin-bottom:6px;
+}
+
+.status{
+background:#fff3cd;
+color:#b45309;
+padding:3px 10px;
+border-radius:20px;
+font-size:12px;
+}
+
+.status.answered{
+background:#dcfce7;
+color:#15803d;
+}
+
+.status.open{
+background:#fff3cd;
+color:#b45309;
+}
+
+.query-text{
+font-size:15px;
+}
+
+.answer-box{
+background:#eff6ff;
+border:1px solid #bfdbfe;
+border-radius:12px;
+padding:14px;
+margin-top:14px;
+}
+
+.status-message{
+margin-bottom:15px;
+padding:12px 14px;
+border-radius:12px;
+font-size:14px;
+}
+
+.status-message.info{
+background:#e0f2fe;
+color:#075985;
+}
+
+.status-message.error{
+background:#fee2e2;
+color:#991b1b;
+}
+
+.delete-btn{
+margin-left:auto;
+background:#ef4444;
+color:white;
+border:none;
+padding:8px 12px;
+border-radius:10px;
+cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar" id="sidebar">
+
+<div class="sidebar-top">
+
+<div class="logo-container">
+
+<div class="logo-section">
+<div class="logo-icon">
+<i class="fa-solid fa-graduation-cap"></i>
+</div>
+
+<div class="logo-text">
+<h3>College Portal</h3>
+<p>Support System</p>
+</div>
+</div>
+
+<i class="fa-solid fa-angle-left sidebar-toggle" id="toggleBtn"></i>
+
+</div>
+
+<div class="menu">
+
+<a class="nav-link" href="sidebar.html">
+<i class="fa-solid fa-table-columns"></i>
+<span>Dashboard</span>
+</a>
+
+<a class="nav-link" href="student-complaints.html">
+<i class="fa-regular fa-message"></i>
+<span>Complaints</span>
+</a>
+
+<a class="nav-link" href="student-notices.html">
+<i class="fa-regular fa-bell"></i>
+<span>Notices</span>
+</a>
+
+<a class="nav-link active" href="student-helpdesk.html">
+<i class="fa-regular fa-circle-question"></i>
+<span>Help Desk</span>
+</a>
+
+<a class="nav-link" href="student-events.html">
+<i class="fa-solid fa-calendar-days"></i>
+<span>Events</span>
+</a>
+
+<a class="nav-link" href="student-clubs.html">
+<i class="fa-solid fa-users"></i>
+<span>Clubs</span>
+</a>
+
+</div>
+
+</div>
+
+<div class="sidebar-bottom">
+
+<div class="profile">
+<div class="profile-circle" id="initials">S</div>
+
+<div class="profile-info">
+<strong id="profileName">Student</strong>
+<p>Student</p>
+</div>
+</div>
+
+<div class="logout" onclick="logout()">
+<i class="fa-solid fa-arrow-right-from-bracket"></i>
+<span>Sign Out</span>
+</div>
+
+</div>
+
+</div>
+
+<!-- TOPBAR -->
+
+<div class="topbar" id="topbar">
+<strong>Campus Connect</strong>
+</div>
+
+<!-- MAIN -->
+
+<div class="main" id="main">
+
+<div class="helpdesk-header">
+<div>
+<h2>Help Desk</h2>
+<p id="queryCount">0 queries</p>
+</div>
+
+<button id="askBtn" class="ask-btn" onclick="toggleForm(true)">
+<i class="fa-solid fa-plus"></i> Ask Question
+</button>
+</div>
+
+<div id="statusMessage" class="status-message info hidden"></div>
+
+<div id="queryForm" class="query-form hidden">
+
+<div class="form-header">
+<h3>Submit a Query</h3>
+<button class="cancel-btn" onclick="toggleForm(false)">
+<i class="fa-solid fa-xmark"></i> Cancel
+</button>
+</div>
+
+<textarea id="queryText" placeholder="Describe your question or issue..."></textarea>
+
+<button class="submit-btn" onclick="addQuery()">
+Submit Query
+</button>
+
+</div>
+
+<div id="queriesContainer"></div>
+
+</div>
+
+<script>
+const API_BASE_URL = localStorage.getItem("apiBaseUrl") || "http://localhost:8081/api";
+const STUDENT_USER_ID = Number(localStorage.getItem("studentUserId") || "1");
+
+/* SIDEBAR TOGGLE */
+
+const toggleBtn=document.getElementById("toggleBtn");
+const sidebar=document.getElementById("sidebar");
+const main=document.getElementById("main");
+const topbar=document.getElementById("topbar");
+
+toggleBtn.addEventListener("click",()=>{
+sidebar.classList.toggle("collapsed");
+main.classList.toggle("collapsed");
+topbar.classList.toggle("collapsed");
+
+if(sidebar.classList.contains("collapsed")){
+toggleBtn.classList.replace("fa-angle-left","fa-angle-right");
+}else{
+toggleBtn.classList.replace("fa-angle-right","fa-angle-left");
+}
+});
+
+function logout(){
+localStorage.clear();
+window.location.href="../index.html";
+}
+
+/* HELP DESK */
+const statusMessage=document.getElementById("statusMessage");
+const queryCount=document.getElementById("queryCount");
+const queriesContainer=document.getElementById("queriesContainer");
+
+function showMessage(message, type="info"){
+statusMessage.textContent=message;
+statusMessage.className=`status-message ${type}`;
+statusMessage.classList.remove("hidden");
+}
+
+function hideMessage(){
+statusMessage.classList.add("hidden");
+}
+
+function escapeHtml(value){
+return String(value ?? "")
+    .replaceAll("&","&amp;")
+    .replaceAll("<","&lt;")
+    .replaceAll(">","&gt;")
+    .replaceAll('"',"&quot;")
+    .replaceAll("'","&#39;");
+}
+
+function formatDate(value){
+const date=new Date(value);
+return Number.isNaN(date.getTime()) ? value : date.toLocaleDateString();
+}
+
+function toggleForm(show){
+
+const form=document.getElementById("queryForm");
+const btn=document.getElementById("askBtn");
+
+if(show){
+form.classList.remove("hidden");
+btn.style.display="none";
+}else{
+form.classList.add("hidden");
+btn.style.display="inline-block";
+}
+
+}
+
+function renderQueries(queries){
+queryCount.innerText=`${queries.length} ${queries.length === 1 ? "query" : "queries"}`;
+queriesContainer.innerHTML="";
+
+if(!queries.length){
+queriesContainer.innerHTML='<div class="query-card"><div class="query-content"><div class="query-text">No helpdesk queries yet.</div></div></div>';
+return;
+}
+
+queries.forEach((query)=>{
+const answerBlock=query.answerText ? `
+<div class="answer-box">
+<strong>Reply</strong>
+<div>${escapeHtml(query.answerText)}</div>
+<div class="query-footer">
+<span>Answered by ${escapeHtml(query.answeredByName || "Support Team")}</span>
+<span>${escapeHtml(formatDate(query.answeredAt || query.createdAt))}</span>
+</div>
+</div>` : "";
+
+const card=document.createElement("div");
+card.className="query-card";
+card.innerHTML=`
+<div class="query-icon">
+<i class="fa-regular fa-message"></i>
+</div>
+
+<div class="query-content">
+<div class="query-meta">
+<span class="status ${query.status === "ANSWERED" ? "answered" : "open"}">${query.status === "ANSWERED" ? "Answered" : "Open"}</span>
+<span>${escapeHtml(formatDate(query.createdAt))}</span>
+</div>
+<div class="query-text">${escapeHtml(query.question)}</div>
+${answerBlock}
+<div class="query-footer">
+<span>Asked by ${escapeHtml(query.requesterName)}</span>
+<button class="delete-btn" onclick="deleteQuery(${query.id})"><i class="fa-solid fa-trash"></i> Delete</button>
+</div>
+</div>`;
+queriesContainer.appendChild(card);
+});
+}
+
+async function loadQueries(){
+try{
+hideMessage();
+const response=await fetch(`${API_BASE_URL}/helpdesk?actorUserId=${STUDENT_USER_ID}`);
+if(!response.ok){
+throw new Error("Could not load helpdesk queries");
+}
+renderQueries(await response.json());
+}catch(error){
+console.error(error);
+showMessage(error.message || "Could not load helpdesk queries","error");
+}
+}
+
+async function addQuery(){
+const text=document.getElementById("queryText").value.trim();
+
+if(text===""){
+showMessage("Please enter your question","error");
+return;
+}
+
+try{
+const response=await fetch(`${API_BASE_URL}/helpdesk`,{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+actorUserId:STUDENT_USER_ID,
+question:text
+})
+});
+
+if(!response.ok){
+const errorText=await response.text();
+throw new Error(errorText || "Could not submit query");
+}
+
+toggleForm(false);
+document.getElementById("queryText").value="";
+showMessage("Query submitted successfully.");
+await loadQueries();
+}catch(error){
+console.error(error);
+showMessage(error.message || "Could not submit query","error");
+}
+}
+
+async function deleteQuery(queryId){
+if(!confirm("Delete this helpdesk query?")){
+return;
+}
+
+try{
+const response=await fetch(`${API_BASE_URL}/helpdesk/${queryId}?actorUserId=${STUDENT_USER_ID}`,{
+method:"DELETE"
+});
+
+if(!response.ok){
+const errorText=await response.text();
+throw new Error(errorText || "Could not delete query");
+}
+
+showMessage("Query deleted successfully.");
+await loadQueries();
+}catch(error){
+console.error(error);
+showMessage(error.message || "Could not delete query","error");
+}
+}
+
+loadQueries();
+
+</script>
+
+</body>
+</html>

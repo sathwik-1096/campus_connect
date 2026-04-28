@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>College Support Portal</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial, Helvetica, sans-serif;}
+
+body{
+height:100vh;
+overflow:hidden;
+}
+
+/* MAIN WRAPPER */
+.wrapper{
+display:flex;
+height:100vh;
+transition:0.5s;
+}
+.wrapper.active .left{
+flex:1;   /* shrink left */
+}
+
+.wrapper.active .right-panel{
+min-width:450px;
+}
+/* LEFT SIDE (YOUR ORIGINAL UI) */
+.left {
+    flex: 1;
+    display: flex;
+    justify-content:center; /* Aligns content to the left */
+    align-items: center;    /* Aligns content to the top */
+    padding: 20px;              /* Adds spacing from the edges */
+    background: url("pics/2.jpeg") no-repeat center/cover;
+    position: relative;
+    transition: 0.5s;
+}
+
+.container{
+width:90%;
+max-width:1100px;
+z-index:1;
+display:flex;
+flex-direction:column;
+align-items:center;
+}
+
+/* HEADER */
+.heading-box{
+    align-self:center;
+background:rgba(255,255,255,0.9);
+padding:20px 30px;
+border-radius:15px;
+margin-bottom:40px;
+display:flex;
+align-items:center;
+}
+
+.heading-content{
+display:flex;
+align-items:center;
+gap:15px;
+}
+
+.logo-icon{
+font-size:40px;
+color:#2d6cdf;
+}
+
+/* CARDS */
+.card-container{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:25px;
+width:100%;
+}
+
+.card{
+background:rgba(255,255,255,0.9);
+padding:35px 25px;
+border-radius:15px;
+display:flex;
+align-items:center;
+gap:20px;
+cursor:pointer;
+min-height:120px;
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+}
+
+.icon-box{
+font-size:25px;
+padding:12px;
+border-radius:10px;
+color:white;
+}
+
+.student .icon-box{background:#2d6cdf;}
+.faculty .icon-box{background:#1abc9c;}
+.hod .icon-box{background:#f39c12;}
+.admin .icon-box{background:#2c3e50;}
+
+/* RIGHT PANEL */
+.right{
+width:0;
+background:white;
+overflow:hidden;
+transition:0.5s;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+/* RIGHT PANEL */
+.right-panel::before{
+content:"";
+position:absolute;
+inset:0;
+}
+.right-panel *{
+position:relative;
+z-index:1;
+}
+.right-panel{
+width:0;                /* 🔥 start closed */
+min-width:0;
+overflow:hidden;
+
+display:flex;
+flex-direction:column;
+height:100%;
+justify-content:flex-start;
+align-items:center;
+transition:0.5s;
+  background: #e6f2ff;
+}
+
+/* LOGIN CARD */
+/* OVERLAY */
+.login-overlay{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.4);
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+opacity:0;
+visibility:hidden;
+transition:0.3s;
+}
+
+.login-overlay.active{
+opacity:1;
+visibility:visible;
+}
+
+/* LOGIN CARD */
+/* FULL TRANSPARENT FORM */
+.login-box{
+width:100%;
+max-width:320px;
+
+padding:25px;
+background:white;
+
+/* optional subtle border */
+border:1px solid rgba(255,255,255,0.3);
+
+border-radius:12px;
+
+display:flex;
+flex-direction:column;
+gap:15px;
+
+/* keep shadow light */
+box-shadow:0 5px 20px rgba(0,0,0,0.2);
+
+/* 🔥 THIS IS THE REAL CENTER FIX */
+margin-top:auto;
+margin-bottom:auto;
+margin-left:auto;
+margin-right:auto;
+}
+/* TITLE */
+.login-box h2{
+color:#2d6cdf;
+margin-bottom:20px;
+}
+.form-header{
+background:white;
+padding:10px;
+border-radius:10px;
+text-align:center;
+margin-bottom:10px;
+}
+.input-group{
+position:relative;
+width:100%;
+}
+
+.input-group i{
+position:absolute;
+left:12px;
+top:50%;
+transform:translateY(-50%);
+color:#555;
+z-index:2;
+}
+
+.input-group input{
+width:100%;
+padding:12px 12px 12px 40px;
+border-radius:10px;
+border:1px solid #ccc;
+outline:none;
+transition:0.2s;
+background:white;
+color:#000;
+z-index:1;
+}
+
+/* focus effect */
+.input-group input:focus{
+border-color:#2d6cdf;
+box-shadow:0 0 5px rgba(45,108,223,0.3);
+}
+
+/* BUTTON */
+.login-box button{
+padding:12px;
+background:#2d6cdf;
+color:white;
+border:none;
+border-radius:8px;
+cursor:pointer;
+font-weight:600;
+transition:0.3s;
+}
+
+.login-box button:hover{
+background:#1f4fb5;
+}
+
+/* BACK BUTTON */
+.back-btn{
+text-align:center;
+font-size:14px;
+color:blue;
+cursor:pointer;
+margin-top:5px;
+padding:8px;
+border-radius:8px;
+}
+
+.back-btn:hover{
+color: blueviolet;
+}
+/* HEADER */
+.login-header{
+text-align:center;
+margin-bottom:20px;
+}
+
+/* LOGO */
+.login-logo img{
+width:60px;
+height:60px;
+object-fit:contain;
+margin-bottom:10px;
+}
+
+/* MAIN TITLE */
+.main-title{
+font-size:24px;
+font-weight:bold;
+color:#2d6cdf;
+margin-bottom:5px;
+letter-spacing:1px;
+}
+
+/* SUB TITLE */
+.sub-title{
+font-size:12px;
+color:#666;
+line-height:1.4;
+padding:0 10px;
+}
+.panel-header{
+display:flex;
+align-items:center;
+gap:12px;
+width:100%;
+padding:20px;
+border-bottom:1px solid #ddd;
+background:white;
+flex-shrink:0;
+}
+
+/* LOGO */
+.header-left img{
+width:50px;
+height:50px;
+object-fit:contain;
+}
+
+/* TEXT */
+.header-text h2{
+margin:0;
+font-size:22px;
+color:#2d6cdf;
+}
+
+.header-text p{
+margin:2px 0 0 0;
+font-size:12px;
+color:#666;
+line-height:1.3;
+}
+/* PROFILE SECTION */
+.profile-section{
+text-align:center;
+margin-bottom:15px;
+}
+
+/* ICON */
+.profile-icon{
+font-size:45px;
+color:#2d6cdf;
+margin-bottom:5px;
+}
+.profile-icon img{
+width:60px;
+height:60px;
+object-fit:contain;
+}
+/* ROLE TEXT */
+.role-text{
+font-size:16px;
+font-weight:600;
+color:#333;
+letter-spacing:1px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="wrapper" id="mainWrapper">
+
+<!-- LEFT (UNCHANGED DESIGN) -->
+
+<div class="left">
+<div class="container">
+
+<div class="heading-box">
+<div class="heading-content">
+<i class="fas fa-graduation-cap logo-icon"></i>
+<div>
+<h1>GRIET Campus Connect</h1>
+<p>Select your role to continue</p>
+</div>
+</div>
+</div>
+
+<div class="card-container">
+
+<div class="card student" onclick="openLogin('student')">
+<div class="icon-box"><i class="fas fa-user-graduate"></i></div>
+<div>
+<h2>Student</h2>
+<p>Submit complaints, view notices, ask for help</p>
+</div>
+</div>
+
+<div class="card faculty" onclick="openLogin('faculty')">
+<div class="icon-box"><i class="fas fa-book-open"></i></div>
+<div>
+<h2>Faculty</h2>
+<p>Manage help desk, post notices</p>
+</div>
+</div>
+
+<div class="card hod" onclick="openLogin('hod')">
+<div class="icon-box"><i class="fas fa-shield-halved"></i></div>
+<div>
+<h2>HOD</h2>
+<p>Department complaints, escalation</p>
+</div>
+</div>
+
+<div class="card admin" onclick="openLogin('admin')">
+<div class="icon-box"><i class="fas fa-users"></i></div>
+<div>
+<h2>Admin</h2>
+<p>Full system oversight</p>
+</div>
+</div>
+
+</div>
+
+</div>
+</div>
+
+<!-- RIGHT SLIDING LOGIN PANEL -->
+
+<div class="right-panel" id="loginPanel">
+
+  <!-- 🔥 TOP HEADER (SEPARATE LAYER) -->
+
+  <div class="panel-header">
+
+```
+<div class="header-left">
+  <img src="pics/logo.jpg" alt="GRIET Logo">
+</div>
+
+<div class="header-text">
+  <h2 style="color:brown;">Gokaraju RangaRaju</h2>
+  <p style="font-size:12px;">Institute of Engineering and Technology</p>
+</div>
+```
+
+  </div>
+
+  <!-- 🔥 LOGIN FORM BELOW -->
+
+  <div class="login-box">
+
+```
+<div class="error" id="errorMsg"></div>
+<div class="profile-section">
+
+  <div class="form-header">
+  <div class="profile-icon">
+    <i id="roleIcon" class="fas fa-user-graduate"></i>
+  </div>
+
+  <div class="role-text" id="roleText">
+    LOGIN
+  </div>
+</div>
+
+</div>
+<div class="input-group">
+  <i class="fas fa-envelope"></i>
+  <input type="text" id="username" placeholder="Enter Username">
+</div>
+
+<div class="input-group">
+  <i class="fas fa-lock"></i>
+  <input type="password" id="password" placeholder="Enter Password">
+</div>
+
+<button onclick="login()">Login</button>
+
+<div class="back-btn" onclick="closeLogin()">← Back to Home</div>
+```
+
+  </div>
+
+</div>
+
+<script>
+let currentRole = "";
+const icon = document.querySelector(".profile-icon i");
+
+if(role==="student") icon.className="fas fa-user-graduate";
+else if(role==="faculty") icon.className="fas fa-chalkboard-teacher";
+else if(role==="hod") icon.className="fas fa-user-shield";
+else if(role==="admin") icon.className="fas fa-user-cog";
+function openLogin(role){
+    currentRole = role;
+
+    const wrapper = document.getElementById("mainWrapper");
+    wrapper.classList.add("active");
+
+    const roleText = document.getElementById("roleText");
+    const roleIcon = document.getElementById("roleIcon");
+
+    // 🔥 Set role text
+    roleText.innerText =
+        role.charAt(0).toUpperCase() + role.slice(1) + " Login";
+
+    // 🔥 Set icon based on role
+    if(role === "student"){
+        roleIcon.className = "fas fa-user-graduate";
+    }
+    else if(role === "faculty"){
+        roleIcon.className = "fas fa-chalkboard-teacher";
+    }
+    else if(role === "hod"){
+        roleIcon.className = "fas fa-user-shield";
+    }
+    else if(role === "admin"){
+        roleIcon.className = "fas fa-users";
+    }
+}
+
+function closeLogin(){
+    const wrapper = document.getElementById("mainWrapper");
+    wrapper.classList.remove("active");
+
+    /* 🔥 reset inputs (optional but good) */
+    document.getElementById("username").value="";
+    document.getElementById("password").value="";
+    document.getElementById("errorMsg").innerText="";
+}
+
+function login(){
+    let u = username.value;
+    let p = password.value;
+    let e = document.getElementById("errorMsg");
+
+    if(!u || !p){
+        e.innerText="Fill all fields!";
+        return;
+    }
+
+    if(currentRole==="student" && u==="student" && p==="1234"){
+        window.location="student/sidebar.html";
+    }
+    else if(currentRole==="faculty" && u==="faculty" && p==="1234"){
+        window.location="faculty/fsidebar.html";
+    }
+    else if(currentRole==="hod" && u==="hod" && p==="1234"){
+        window.location="hod/hsidebar.html";
+    }
+    else if(currentRole==="admin" && u==="admin" && p==="1234"){
+        window.location="admin/admin-notices.html";
+    }
+    else{
+        e.innerText="Invalid Credentials!";
+    }
+}
+</script>
+</body>
+</html>

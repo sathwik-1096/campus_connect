@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Campus Connect - Faculty Clubs</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="../shared/club-portal.css">
+</head>
+<body>
+<div class="sidebar" id="sidebar">
+<div class="sidebar-top">
+<div class="logo-container">
+<div class="logo-section">
+<div class="logo-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+<div class="logo-text"><h3>College Portal</h3><p>Support System</p></div>
+</div>
+<i class="fa-solid fa-angle-left sidebar-toggle" id="toggleBtn"></i>
+</div>
+<div class="menu">
+<a class="nav-link" href="fsidebar.html"><i class="fa-solid fa-table-columns"></i><span>Dashboard</span></a><a class="nav-link" href="faculty-complaints.html"><i class="fa-regular fa-message"></i><span>Complaints</span></a><a class="nav-link" href="faculty-notices.html"><i class="fa-regular fa-bell"></i><span>Notices</span></a><a class="nav-link" href="faculty-helpdesk.html"><i class="fa-regular fa-circle-question"></i><span>Help Desk</span></a><a class="nav-link" href="faculty-events.html"><i class="fa-solid fa-calendar-days"></i><span>Events</span></a><a class="nav-link active" href="faculty-clubs.html"><i class="fa-solid fa-users"></i><span>Clubs</span></a>
+</div>
+</div>
+<div class="sidebar-bottom">
+<div class="profile">
+<div class="profile-circle" id="initials">F</div>
+<div class="profile-info"><strong id="profileName">Faculty</strong><p>Faculty</p></div>
+</div>
+<div class="logout" onclick="logout()"><i class="fa-solid fa-arrow-right-from-bracket"></i><span>Sign Out</span></div>
+</div>
+</div>
+<div class="topbar" id="topbar"><strong>Campus Connect</strong></div>
+<div class="main" id="main">
+<div class="page-header">
+<div>
+<h1 class="page-title">Clubs</h1>
+<div class="empty-state">Manage club profiles, core teams, notices, and events.</div>
+</div>
+<div id="createClubShell">
+<button class="primary-btn" onclick="toggleCreateClubForm()"><i class="fa-solid fa-plus"></i> New Club</button>
+</div>
+</div>
+<div id="statusMessage" class="status-message info hidden"></div>
+<div id="clubsList" class="stack">
+<div id="createClubForm" class="panel hidden">
+<div class="stack">
+<div class="field"><label>Club Name</label><input class="text-input" id="createClubName" placeholder="Club name"></div>
+<div class="field"><label>Description</label><textarea class="text-area" id="createClubDescription" placeholder="Describe this club"></textarea></div>
+<div class="field"><label>Search President by Name or Email</label><input class="text-input" id="presidentSearch" placeholder="Search candidate" oninput="searchPresidentCandidates()"></div>
+<input type="hidden" id="presidentUserId">
+<div id="presidentSelected" class="empty-state">No president selected.</div>
+<div id="presidentCandidates" class="candidate-list"></div>
+<div class="inline-actions"><button class="primary-btn" onclick="createClub()">Create Club</button><button class="secondary-btn" onclick="toggleCreateClubForm()">Cancel</button></div>
+</div>
+</div>
+<div class="panel">
+<input class="search-input" id="clubSearch" placeholder="Search club by name or description">
+</div>
+<div id="clubGrid" class="club-grid"></div>
+</div>
+<div id="clubDetail" class="hidden stack">
+<div class="back-link" onclick="goBackToClubs()"><i class="fa-solid fa-arrow-left"></i><span>Back to Clubs</span></div>
+<div id="detailStatusMessage" class="status-message info hidden"></div>
+<div class="club-hero">
+<div class="club-banner"></div>
+<div class="club-hero-body">
+<div class="club-hero-top">
+<div style="display:flex;gap:16px;align-items:flex-start;">
+<div class="club-hero-icon"><i class="fa-solid fa-users"></i></div>
+<div>
+<h2 id="clubName" style="margin:0 0 6px 0;"></h2>
+<div class="club-meta"><span id="clubDepartment"></span><span>President: <strong id="clubPresident"></strong></span></div>
+</div>
+</div>
+<button id="editClubBtn" class="primary-btn hidden" onclick="toggleEditClubPanel()">Edit Profile</button>
+</div>
+<p id="clubDescription" class="notice-text"></p>
+<div class="stat-grid">
+<div class="stat-box"><strong id="clubMemberCount">0</strong><div>Members</div></div>
+<div class="stat-box"><strong id="clubNoticeCount">0</strong><div>Notices</div></div>
+<div class="stat-box"><strong id="clubEventCount">0</strong><div>Events</div></div>
+</div>
+<div style="margin-top:18px;">
+<strong>Core Members</strong>
+<div id="coreMembers"></div>
+</div>
+</div>
+</div>
+<div id="editClubPanel" class="panel hidden">
+<div class="stack">
+<div class="form-grid">
+<div class="field"><label>Club Name</label><input class="text-input" id="editClubName"></div>
+<div class="field"><label>Department</label><input class="text-input" id="editClubDepartment"></div>
+</div>
+<div class="field"><label>Description</label><textarea class="text-area" id="editClubDescription"></textarea></div>
+<div class="inline-actions"><button class="primary-btn" onclick="saveClubProfile()">Save Changes</button><button class="secondary-btn" onclick="toggleEditClubPanel()">Close</button></div>
+</div>
+</div>
+<div id="coreMemberManager" class="panel hidden">
+<div class="stack">
+<strong>Add Core Members</strong>
+<div class="empty-state">The president can appoint up to 5 active core members.</div>
+<input class="text-input" id="coreSearch" placeholder="Search student or faculty by name or email" oninput="searchCoreCandidates()">
+<div id="coreCandidates" class="candidate-list"></div>
+</div>
+</div>
+<div id="postComposer" class="panel hidden">
+<div class="stack">
+<strong>Create Club Content</strong>
+<div class="empty-state">Club notices and events are mirrored into the main notices/events sections with an automatic @clubname mention.</div>
+<div class="form-grid">
+<div class="field"><label>Notice Title</label><input class="text-input" id="noticeTitle"></div>
+<div class="field"><label>Notice Type</label><select class="select-input" id="noticeType"><option value="TEXT">Text</option><option value="IMAGE">Image</option><option value="VIDEO">Video</option><option value="PDF">PDF</option><option value="LINK">Link</option></select></div>
+</div>
+<div class="field"><label>Notice Description</label><textarea class="text-area" id="noticeDescription"></textarea></div>
+<div class="form-grid">
+<div class="field"><label>Notice File</label><input class="text-input" id="noticeFile" type="file"></div>
+<div class="field"><label>Notice Link</label><input class="text-input" id="noticeUrl" placeholder="https://..."></div>
+</div>
+<button class="primary-btn" onclick="submitClubPost('NOTICE')">Post Club Notice</button>
+<div class="form-grid">
+<div class="field"><label>Event Title</label><input class="text-input" id="eventTitle"></div>
+<div class="field"><label>Event Type</label><select class="select-input" id="eventType"><option value="TEXT">Text</option><option value="IMAGE">Image</option><option value="VIDEO">Video</option><option value="PDF">PDF</option><option value="LINK">Link</option></select></div>
+</div>
+<div class="field"><label>Event Description</label><textarea class="text-area" id="eventDescription"></textarea></div>
+<div class="form-grid">
+<div class="field"><label>Event File</label><input class="text-input" id="eventFile" type="file"></div>
+<div class="field"><label>Event Link</label><input class="text-input" id="eventUrl" placeholder="https://..."></div>
+</div>
+<button class="primary-btn" onclick="submitClubPost('EVENT')">Post Club Event</button>
+</div>
+</div>
+<div class="content-shell">
+<div class="tab-bar">
+<button class="tab-btn active" id="noticeTab" onclick="switchTab('NOTICE')">Notices</button>
+<button class="tab-btn" id="eventTab" onclick="switchTab('EVENT')">Events</button>
+</div>
+<div class="content-body">
+<div id="noticePane"><div id="noticePosts"></div></div>
+<div id="eventPane" class="hidden"><div id="eventPosts"></div></div>
+</div>
+</div>
+</div>
+</div>
+<script>
+window.CLUB_PORTAL_CONFIG = { userIdKey: "facultyUserId", defaultUserId: 3, canCreateClub: false, profileName: localStorage.getItem("facultyName") || "Faculty", profileNameKey: "facultyName" };
+</script>
+<script src="../shared/club-portal.js"></script>
+</body>
+</html>

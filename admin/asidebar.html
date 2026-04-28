@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Campus Connect - Admin Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+body{margin:0;font-family:'Poppins',sans-serif;background:#f4f6f9;}
+.sidebar{width:240px;height:100vh;background:linear-gradient(180deg,#0f172a,#1e293b);color:white;position:fixed;top:0;left:0;display:flex;flex-direction:column;justify-content:space-between;transition:0.3s;}
+.sidebar.collapsed{width:80px;}
+.sidebar.collapsed .logo-text,.sidebar.collapsed .nav-link span,.sidebar.collapsed .profile-info,.sidebar.collapsed .logout span{display:none;}
+.sidebar.collapsed .nav-link{justify-content:center;}
+.sidebar-top{padding:20px 15px;}
+.logo-container{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px;}
+.logo-section{display:flex;align-items:center;gap:12px;}
+.logo-icon{background:#2563eb;padding:10px;border-radius:10px;}
+.logo-text h3{margin:0;font-size:16px;}
+.logo-text p{margin:0;font-size:12px;color:#94a3b8;}
+.sidebar-toggle{cursor:pointer;font-size:18px;padding:6px;border-radius:6px;}
+.sidebar-toggle:hover{background:#1e3a8a;}
+.menu{display:flex;flex-direction:column;gap:8px;}
+.nav-link{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px;color:#cbd5e1;text-decoration:none;}
+.nav-link:hover,.nav-link.active{background:#1e3a8a;color:white;}
+.sidebar-bottom{padding:15px;border-top:1px solid rgba(255,255,255,0.1);}
+.profile{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+.profile-circle{width:36px;height:36px;border-radius:50%;background:#14b8a6;display:flex;align-items:center;justify-content:center;font-weight:bold;}
+.profile-info p{margin:0;font-size:12px;color:#94a3b8;}
+.logout{display:flex;align-items:center;gap:8px;cursor:pointer;color:#cbd5e1;}
+.logout:hover{color:#f87171;}
+.topbar{position:fixed;left:240px;right:0;top:0;height:60px;background:white;display:flex;align-items:center;padding:0 20px;box-shadow:0 2px 6px rgba(0,0,0,0.05);transition:0.3s;}
+.topbar.collapsed{left:80px;}
+.main{margin-left:240px;margin-top:60px;padding:20px 30px;transition:0.3s;}
+.main.collapsed{margin-left:80px;}
+.dashboard-header h2{margin:0;font-size:24px;}
+.dashboard-header p{margin:5px 0 20px 0;color:#64748b;}
+.stats{display:flex;flex-wrap:wrap;gap:20px;}
+.stat-card{flex:1 1 220px;padding:20px;border-radius:16px;color:white;display:flex;justify-content:space-between;align-items:center;box-shadow:0 4px 12px rgba(0,0,0,0.05);}
+.stat-card:hover{transform:translateY(-5px);}
+.complaints{background:linear-gradient(135deg,#2563eb,#1e40af);}
+.pending{background:linear-gradient(135deg,#f97316,#ea580c);}
+.likes{background:linear-gradient(135deg,#22c55e,#15803d);}
+.escalated{background:linear-gradient(135deg,#ef4444,#b91c1c);}
+.icon-box{background:rgba(255,255,255,0.2);padding:12px;border-radius:12px;}
+.dashboard-lower{display:flex;flex-wrap:wrap;gap:25px;margin-top:30px;}
+.dashboard-box{flex:1 1 420px;background:#ffffff;padding:20px;border-radius:14px;box-shadow:0 4px 12px rgba(0,0,0,0.05);}
+.box-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;}
+.box-title h3{margin:0;font-size:18px;}
+.view-all{color:#2563eb;cursor:pointer;font-size:14px;}
+.complaint-card,.search-result-card{background:#f9fafb;padding:15px;border-radius:12px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:14px;}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;}
+.badge{font-size:11px;padding:3px 8px;border-radius:14px;}
+.pending-badge{background:#fff3cd;color:#b45309;}
+.progress-badge{background:#dbeafe;color:#2563eb;}
+.public-badge{background:#e2e8f0;color:#334155;}
+.meta{font-size:12px;color:#64748b;margin-top:5px;}
+.like-box{background:#f1f5f9;padding:10px;border-radius:10px;text-align:center;width:50px;}
+.search-box{display:flex;gap:10px;margin-bottom:15px;}
+.search-box input{flex:1;padding:10px;border-radius:8px;border:1px solid #d1d5db;}
+.search-status{font-size:14px;color:#64748b;margin-bottom:12px;}
+.search-result-card strong{display:block;margin-bottom:4px;}
+.muted{font-size:12px;color:#64748b;}
+.empty-state{color:#64748b;font-size:14px;padding:8px 0;}
+</style>
+</head>
+<body>
+<div class="sidebar" id="sidebar">
+<div class="sidebar-top">
+<div class="logo-container">
+<div class="logo-section">
+<div class="logo-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+<div class="logo-text"><h3>College Portal</h3><p>Support System</p></div>
+</div>
+<i class="fa-solid fa-angle-left sidebar-toggle" id="toggleBtn"></i>
+</div>
+<div class="menu">
+<a class="nav-link active" href="asidebar.html"><i class="fa-solid fa-table-columns"></i><span>Dashboard</span></a>
+<a class="nav-link" href="admin-complaints.html"><i class="fa-regular fa-message"></i><span>Complaints</span></a>
+<a class="nav-link" href="admin-notices.html"><i class="fa-regular fa-bell"></i><span>Notices</span></a>
+<a class="nav-link" href="admin-helpdesk.html"><i class="fa-regular fa-circle-question"></i><span>Help Desk</span></a>
+<a class="nav-link" href="admin-events.html"><i class="fa-solid fa-calendar-days"></i><span>Events</span></a>
+<a class="nav-link" href="admin-clubs.html"><i class="fa-solid fa-users"></i><span>Clubs</span></a>
+</div>
+</div>
+<div class="sidebar-bottom">
+<div class="profile"><div class="profile-circle">A</div><div class="profile-info"><strong>Admin</strong><p>Administrator</p></div></div>
+<div class="logout" onclick="logout()"><i class="fa-solid fa-arrow-right-from-bracket"></i><span>Sign Out</span></div>
+</div>
+</div>
+<div class="topbar" id="topbar"><strong>Campus Connect</strong></div>
+<div class="main" id="main">
+<div class="dashboard-header">
+<h2>Welcome back, Admin</h2>
+<p>Here's what's happening today</p>
+</div>
+<div class="stats">
+<div class="stat-card complaints"><div><p>All Complaints</p><h2 id="allComplaintsCount">0</h2></div><div class="icon-box"><i class="fa-regular fa-message"></i></div></div>
+<div class="stat-card escalated"><div><p>Escalated</p><h2 id="escalatedCount">0</h2></div><div class="icon-box"><i class="fa-solid fa-triangle-exclamation"></i></div></div>
+<div class="stat-card likes"><div><p>Active Users</p><h2 id="activeUsersCount">0</h2></div><div class="icon-box"><i class="fa-solid fa-users"></i></div></div>
+<div class="stat-card pending"><div><p>Activity Logs</p><h2 id="activityLogsCount">0</h2></div><div class="icon-box"><i class="fa-solid fa-chart-line"></i></div></div>
+</div>
+<div class="dashboard-lower">
+<div class="dashboard-box">
+<div class="box-title"><h3>Escalated Complaints</h3><span class="view-all" onclick="goComplaints()">View Complaints -></span></div>
+<div id="recentComplaintsList" class="empty-state">Loading complaints...</div>
+</div>
+<div class="dashboard-box">
+<div class="box-title"><h3>Search Users</h3></div>
+<div class="search-box"><input type="text" id="userSearch" placeholder="Search student or faculty..."></div>
+<div id="searchStatus" class="search-status">Type a name, email, or college ID.</div>
+<div id="searchResults" class="empty-state">No search yet</div>
+</div>
+</div>
+</div>
+<script>
+const API_BASE_URL = localStorage.getItem("apiBaseUrl") || "http://localhost:8081/api";
+const ADMIN_USER_ID = Number(localStorage.getItem("adminUserId") || "5");
+const toggleBtn = document.getElementById("toggleBtn");
+const sidebar = document.getElementById("sidebar");
+const main = document.getElementById("main");
+const topbar = document.getElementById("topbar");
+const userSearch = document.getElementById("userSearch");
+const searchResults = document.getElementById("searchResults");
+const searchStatus = document.getElementById("searchStatus");
+let searchTimer = null;
+
+toggleBtn.addEventListener("click",()=>{
+sidebar.classList.toggle("collapsed");
+main.classList.toggle("collapsed");
+topbar.classList.toggle("collapsed");
+if(sidebar.classList.contains("collapsed")){
+toggleBtn.classList.replace("fa-angle-left","fa-angle-right");
+}else{
+toggleBtn.classList.replace("fa-angle-right","fa-angle-left");
+}
+});
+
+function logout(){
+localStorage.clear();
+window.location.href="../index.html";
+}
+
+function goComplaints(){
+window.location.href="admin-complaints.html";
+}
+
+function escapeHtml(value){
+return String(value ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
+
+function formatDate(value){
+if(!value){
+return "";
+}
+const date = new Date(value);
+return Number.isNaN(date.getTime()) ? value : date.toLocaleDateString();
+}
+
+function renderRecentComplaints(complaints){
+const container = document.getElementById("recentComplaintsList");
+if(!complaints.length){
+container.innerHTML = '<div class="empty-state">No escalated complaints right now.</div>';
+return;
+}
+container.innerHTML = complaints.map((complaint) => `
+<div class="complaint-card">
+<div>
+<div class="badges">
+<span class="badge progress-badge">${escapeHtml(String(complaint.status || "").replaceAll("_"," "))}</span>
+<span class="badge pending-badge">${escapeHtml(complaint.visibility || "")}</span>
+<span class="badge public-badge">${escapeHtml(complaint.category || "")}</span>
+</div>
+<div>${escapeHtml(complaint.description || "")}</div>
+<div class="meta">${escapeHtml(complaint.complainantName || "Unknown")} • ${escapeHtml(complaint.department || "Department")} • ${escapeHtml(complaint.exactLocation || "")} • ${escapeHtml(formatDate(complaint.createdAt))}</div>
+</div>
+<div class="like-box"><i class="fa-regular fa-thumbs-up"></i><div>${complaint.likesCount || 0}</div></div>
+</div>
+`).join("");
+}
+
+async function loadDashboard(){
+try{
+const response = await fetch(`${API_BASE_URL}/dashboard?actorUserId=${ADMIN_USER_ID}`);
+if(!response.ok){
+throw new Error("Unable to load dashboard");
+}
+const data = await response.json();
+document.getElementById("allComplaintsCount").textContent = data.totalComplaints || 0;
+document.getElementById("escalatedCount").textContent = data.escalatedComplaints || 0;
+document.getElementById("activeUsersCount").textContent = data.activeUsers || 0;
+document.getElementById("activityLogsCount").textContent = data.activityLogs || 0;
+renderRecentComplaints(data.recentComplaints || []);
+}catch(error){
+console.error(error);
+document.getElementById("recentComplaintsList").innerHTML = '<div class="empty-state">Could not load dashboard data.</div>';
+}
+}
+
+function renderSearchResults(users){
+if(!users.length){
+searchResults.innerHTML = '<div class="empty-state">No matching users found.</div>';
+return;
+}
+searchResults.innerHTML = users.map((user) => `
+<div class="search-result-card">
+<div>
+<strong>${escapeHtml(user.fullName)}</strong>
+<div class="muted">${escapeHtml(user.role)} • ${escapeHtml(user.department)}</div>
+<div class="meta">${escapeHtml(user.email)} • ${escapeHtml(user.collegeId)}</div>
+</div>
+</div>
+`).join("");
+}
+
+async function performUserSearch(){
+const query = userSearch.value.trim();
+if(!query){
+searchStatus.textContent = "Type a name, email, or college ID.";
+searchResults.textContent = "No search yet";
+return;
+}
+searchStatus.textContent = `Searching for "${query}"...`;
+try{
+const response = await fetch(`${API_BASE_URL}/users/search?actorUserId=${ADMIN_USER_ID}&q=${encodeURIComponent(query)}`);
+if(!response.ok){
+throw new Error("Search failed");
+}
+const users = await response.json();
+searchStatus.textContent = `Showing results for "${query}"`;
+renderSearchResults(users);
+}catch(error){
+console.error(error);
+searchStatus.textContent = "Could not search users right now.";
+searchResults.innerHTML = '<div class="empty-state">Search is unavailable.</div>';
+}
+}
+
+userSearch.addEventListener("input", () => {
+clearTimeout(searchTimer);
+searchTimer = setTimeout(performUserSearch, 1000);
+});
+
+loadDashboard();
+</script>
+</body>
+</html>
+
+
+

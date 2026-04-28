@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Campus Connect - Complaints</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+body{
+margin:0;
+font-family:'Poppins', sans-serif;
+background:#f4f6f9;
+}
+
+/* ================= SIDEBAR ================= */
+.sidebar{
+width:240px;
+height:100vh;
+background:linear-gradient(180deg,#0f172a,#1e293b);
+color:white;
+position:fixed;
+top:0;
+left:0;
+display:flex;
+flex-direction:column;
+justify-content:space-between;
+transition:0.3s;
+}
+
+.sidebar.collapsed{ width:80px; }
+
+.sidebar.collapsed .logo-text,
+.sidebar.collapsed .nav-link span,
+.sidebar.collapsed .profile-info,
+.sidebar.collapsed .logout span{
+display:none;
+}
+
+.sidebar.collapsed .nav-link{
+justify-content:center;
+}
+
+.sidebar-top{
+padding:20px 15px;
+}
+
+.logo-container{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:25px;
+}
+
+.logo-section{
+display:flex;
+align-items:center;
+gap:12px;
+}
+
+.logo-icon{
+background:#2563eb;
+padding:10px;
+border-radius:10px;
+}
+
+.logo-text h3{ margin:0; font-size:16px; }
+.logo-text p{ margin:0; font-size:12px; color:#94a3b8; }
+
+.sidebar-toggle{
+cursor:pointer;
+font-size:18px;
+padding:6px;
+}
+
+.menu{
+display:flex;
+flex-direction:column;
+gap:8px;
+}
+
+.nav-link{
+display:flex;
+align-items:center;
+gap:12px;
+padding:10px 12px;
+border-radius:8px;
+color:#cbd5e1;
+text-decoration:none;
+}
+
+.nav-link:hover,
+.nav-link.active{
+background:#1e3a8a;
+color:white;
+}
+
+/* ================= BOTTOM ================= */
+.sidebar-bottom{
+padding:15px;
+border-top:1px solid rgba(255,255,255,0.1);
+}
+
+.profile{
+display:flex;
+align-items:center;
+gap:10px;
+margin-bottom:12px;
+}
+
+.profile-circle{
+width:36px;
+height:36px;
+border-radius:50%;
+background:#14b8a6;
+display:flex;
+align-items:center;
+justify-content:center;
+font-weight:bold;
+}
+
+.profile-info p{
+margin:0;
+font-size:12px;
+color:#94a3b8;
+}
+
+.logout{
+display:flex;
+align-items:center;
+gap:8px;
+cursor:pointer;
+color:#cbd5e1;
+}
+
+.logout:hover{
+color:#f87171;
+}
+
+/* ================= TOPBAR ================= */
+.topbar{
+position:fixed;
+left:240px;
+right:0;
+top:0;
+height:60px;
+background:white;
+display:flex;
+align-items:center;
+padding:0 20px;
+box-shadow:0 2px 6px rgba(0,0,0,0.05);
+transition:0.3s;
+}
+
+.topbar.collapsed{
+left:80px;
+}
+
+/* ================= MAIN ================= */
+.main{
+margin-left:240px;
+margin-top:50px;
+padding:10px 30px 30px 30px;
+transition:0.3s;
+}
+
+.main.collapsed{
+margin-left:80px;
+}
+
+.complaints-header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:15px;
+}
+
+.complaints-header h2{
+margin:0;
+}
+
+.complaints-header p{
+margin:0;
+font-size:14px;
+color:#64748b;
+}
+
+/* Complaint Cards */
+
+.complaint-card{
+background:#ffffff;
+padding:20px;
+border-radius:16px;
+box-shadow:0 4px 12px rgba(0,0,0,0.05);
+margin-bottom:20px;
+display:flex;
+justify-content:space-between;
+align-items:flex-start;
+}
+
+.card-content{
+flex:1;
+}
+
+.badges{
+display:flex;
+gap:8px;
+margin-bottom:8px;
+}
+
+.badge{
+font-size:12px;
+padding:4px 10px;
+border-radius:20px;
+}
+
+.pending{
+background:#fff3cd;
+color:#b45309;
+}
+
+.public{
+background:#e2e8f0;
+}
+
+.type{
+background:#dbeafe;
+}
+
+.card-footer{
+margin-top:10px;
+font-size:12px;
+color:#64748b;
+display:flex;
+gap:15px;
+}
+
+.status-update{
+margin-top:10px;
+display:flex;
+gap:8px;
+flex-wrap:wrap;
+}
+
+.status-update button{
+cursor:pointer;
+border:none;
+}
+
+/* LIKE BUTTON */
+
+.like-box{
+background:#f1f5f9;
+padding:12px;
+border-radius:12px;
+text-align:center;
+cursor:pointer;
+width:60px;
+}
+
+.like-box i{
+display:block;
+margin-bottom:5px;
+}
+
+/* HOD REPLY */
+
+.reply-input{
+margin-top:12px;
+display:flex;
+gap:10px;
+}
+
+.reply-input input{
+flex:1;
+padding:8px;
+border-radius:8px;
+border:1px solid #d1d5db;
+}
+
+.reply-btn{
+background:#16a34a;
+color:white;
+border:none;
+padding:8px 14px;
+border-radius:8px;
+cursor:pointer;
+}
+
+.reply-box{
+background:#f0fdf4;
+border:1px solid #bbf7d0;
+border-radius:10px;
+padding:10px;
+margin-top:10px;
+}
+
+.status-message{
+margin-bottom:15px;
+padding:12px 14px;
+border-radius:12px;
+font-size:14px;
+}
+
+.status-message.info{
+background:#e0f2fe;
+color:#075985;
+}
+
+.status-message.error{
+background:#fee2e2;
+color:#991b1b;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+
+<div class="sidebar-top">
+
+<div class="logo-container">
+<div class="logo-section">
+<div class="logo-icon">
+<i class="fa-solid fa-graduation-cap"></i>
+</div>
+
+<div class="logo-text">
+<h3>College Portal</h3>
+<p>Support System</p>
+</div>
+</div>
+
+<i class="fa-solid fa-angle-left sidebar-toggle" id="toggleBtn"></i>
+</div>
+
+<div class="menu">
+
+<a class="nav-link" href="hsidebar.html">
+<i class="fa-solid fa-table-columns"></i>
+<span>Dashboard</span>
+</a>
+
+<a class="nav-link active" href="hod-complaints.html">
+<i class="fa-regular fa-message"></i>
+<span>Complaints</span>
+</a>
+
+<a class="nav-link" href="hod-notices.html">
+<i class="fa-regular fa-bell"></i>
+<span>Notices</span>
+</a>
+
+<a class="nav-link" href="hod-helpdesk.html">
+<i class="fa-regular fa-circle-question"></i>
+<span>Help Desk</span>
+</a>
+
+<a class="nav-link" href="hod-events.html">
+<i class="fa-solid fa-calendar-days"></i>
+<span>Events</span>
+</a>
+
+<a class="nav-link" href="hod-clubs.html">
+<i class="fa-solid fa-users"></i>
+<span>Clubs</span>
+</a>
+
+</div>
+</div>
+
+<div class="sidebar-bottom">
+
+<div class="profile">
+<div class="profile-circle">H</div>
+
+<div class="profile-info">
+<strong>HOD</strong>
+<p>Head of Department</p>
+</div>
+</div>
+
+<div class="logout" onclick="logout()">
+<i class="fa-solid fa-arrow-right-from-bracket"></i>
+<span>Sign Out</span>
+</div>
+
+</div>
+</div>
+
+<!-- TOPBAR -->
+<div class="topbar" id="topbar">
+<strong>Campus Connect</strong>
+</div>
+
+<div class="main">
+
+<div class="complaints-header">
+<div>
+<h2>Complaints</h2>
+<p id="complaintCount">0 complaints</p>
+</div>
+</div>
+
+<div id="statusMessage" class="status-message info hidden"></div>
+<div id="complaintsContainer"></div>
+
+</div>
+
+<script>
+const API_BASE_URL = localStorage.getItem("apiBaseUrl") || "http://localhost:8081/api";
+const HOD_USER_ID = Number(localStorage.getItem("hodUserId") || "4");
+
+/* SIDEBAR TOGGLE */
+
+const toggleBtn=document.getElementById("toggleBtn");
+const sidebar=document.getElementById("sidebar");
+const main=document.querySelector(".main");
+const topbar=document.getElementById("topbar");
+
+toggleBtn.addEventListener("click",()=>{
+sidebar.classList.toggle("collapsed");
+main.classList.toggle("collapsed");
+topbar.classList.toggle("collapsed");
+
+if(sidebar.classList.contains("collapsed")){
+toggleBtn.classList.replace("fa-angle-left","fa-angle-right");
+}else{
+toggleBtn.classList.replace("fa-angle-right","fa-angle-left");
+}
+});
+
+function logout(){
+localStorage.clear();
+alert("Logged out");
+}
+const container=document.getElementById("complaintsContainer");
+const complaintCount=document.getElementById("complaintCount");
+const statusMessage=document.getElementById("statusMessage");
+
+function showMessage(message, type="info"){
+statusMessage.textContent=message;
+statusMessage.className=`status-message ${type}`;
+statusMessage.classList.remove("hidden");
+}
+
+function hideMessage(){
+statusMessage.classList.add("hidden");
+}
+
+function escapeHtml(value){
+return String(value ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
+
+function formatDate(value){
+const date=new Date(value);
+return Number.isNaN(date.getTime()) ? value : date.toLocaleDateString();
+}
+
+function renderComplaints(complaints){
+container.innerHTML="";
+
+if(!complaints.length){
+container.innerHTML=`
+<div class="complaint-card">
+<div class="card-content">No complaints available for this HOD inbox.</div>
+</div>`;
+complaintCount.innerText="0 complaints";
+return;
+}
+
+complaints.forEach((complaint)=>{
+const replies = (complaint.replies || []).map((reply) => `
+<div class="reply-box">
+<strong>${escapeHtml(reply.authorRole === "ADMIN" ? "Admin Reply" : "HOD Reply")}:</strong>
+<div>${escapeHtml(reply.message)}</div>
+${reply.canDelete ? `<button class="badge pending" style="margin-top:8px;" onclick="deleteReply(${complaint.id}, ${reply.id})">Delete Reply</button>` : ""}
+</div>
+`).join("");
+
+const card=document.createElement("div");
+card.className="complaint-card";
+card.dataset.complaintId=complaint.id;
+
+card.innerHTML=`
+<div class="card-content">
+
+<div class="badges">
+<span class="badge pending complaint-status">${escapeHtml(complaint.status.replaceAll("_"," "))}</span>
+<span class="badge public">${escapeHtml(complaint.visibility)}</span>
+<span class="badge type">${escapeHtml(complaint.category)}</span>
+</div>
+
+<div>${escapeHtml(complaint.description)}</div>
+
+<div class="card-footer">
+<span>${escapeHtml(complaint.department)}</span>
+<span>${escapeHtml(complaint.exactLocation)}</span>
+<span>${escapeHtml(formatDate(complaint.createdAt))}</span>
+</div>
+
+${replies}
+
+<div class="hidden-student-name" style="display:none">
+Reported By: ${escapeHtml(complaint.complainantName || "Hidden")}
+${complaint.complainantEmail ? ` (${escapeHtml(complaint.complainantEmail)})` : ""}
+</div>
+
+<div class="status-update">
+<button onclick="updateStatus(this,'PENDING')" class="badge pending">Pending</button>
+<button onclick="updateStatus(this,'UNDER_REVIEW')" class="badge type">Under Review</button>
+<button onclick="updateStatus(this,'IN_PROGRESS')" class="badge type">In Progress</button>
+<button onclick="updateStatus(this,'RESOLVED')" class="badge public">Resolved</button>
+<button onclick="revealStudent(this)" class="badge type">Reveal Student</button>
+<button onclick="escalateComplaint(this)" class="badge pending">Escalate</button>
+</div>
+
+<div class="reply-input">
+<input type="text" placeholder="Reply to complaint..." class="reply-text">
+<button class="reply-btn" onclick="addReply(this)">Reply</button>
+</div>
+
+</div>
+
+<div class="like-box" data-complaint-id="${complaint.id}" onclick="toggleLike(this)">
+<i class="${complaint.likedByCurrentUser ? "fa-solid" : "fa-regular"} fa-thumbs-up" style="${complaint.likedByCurrentUser ? "color:#2563eb;" : ""}"></i>
+<span>${complaint.likesCount || 0}</span>
+</div>
+`;
+
+container.appendChild(card);
+});
+
+complaintCount.innerText=`${complaints.length} complaints`;
+}
+
+async function loadComplaints(){
+try{
+hideMessage();
+const response=await fetch(`${API_BASE_URL}/complaints/inbox?actorUserId=${HOD_USER_ID}`);
+
+if(!response.ok){
+throw new Error("Unable to load complaints");
+}
+
+const complaints=await response.json();
+renderComplaints(complaints);
+}catch(error){
+console.error(error);
+showMessage("Could not load HOD complaints from the backend.", "error");
+}
+}
+
+/* LIKE BUTTON */
+
+async function toggleLike(element){
+const complaintId = element.dataset.complaintId;
+
+try{
+const response = await fetch(`${API_BASE_URL}/complaints/${complaintId}/likes?userId=${HOD_USER_ID}`, {
+method:"POST"
+});
+
+if(!response.ok){
+throw new Error("Could not update like");
+}
+
+const likeState = await response.json();
+const icon = element.querySelector("i");
+const count = element.querySelector("span");
+icon.className = `${likeState.likedByCurrentUser ? "fa-solid" : "fa-regular"} fa-thumbs-up`;
+icon.style.color = likeState.likedByCurrentUser ? "#2563eb" : "";
+count.innerText = likeState.likesCount ?? 0;
+}catch(error){
+console.error(error);
+showMessage("Could not update like right now.", "error");
+}
+}
+
+/* STATUS UPDATE */
+
+async function updateStatus(btn,status){
+const card=btn.closest(".complaint-card");
+const complaintId=card.dataset.complaintId;
+
+try{
+const response=await fetch(`${API_BASE_URL}/complaints/${complaintId}/status`,{
+method:"PATCH",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({
+actorUserId:HOD_USER_ID,
+status
+})
+});
+
+if(!response.ok){
+throw new Error("Status update failed");
+}
+
+const complaint=await response.json();
+card.querySelector(".complaint-status").innerText=complaint.status.replaceAll("_"," ");
+showMessage(`Complaint #${complaint.id} updated to ${complaint.status.replaceAll("_"," ")}.`, "info");
+}catch(error){
+console.error(error);
+showMessage("Could not update complaint status.", "error");
+}
+}
+
+/* REVEAL STUDENT */
+
+function revealStudent(btn){
+
+const card = btn.closest(".complaint-card");
+const name = card.querySelector(".hidden-student-name");
+
+if(name.style.display === "none" || name.style.display === ""){
+name.style.display = "block";
+btn.innerText = "Hide Student";
+}else{
+name.style.display = "none";
+btn.innerText = "Reveal Student";
+}
+
+}
+
+/* ESCALATION */
+
+async function escalateComplaint(btn){
+const card=btn.closest(".complaint-card");
+const complaintId=card.dataset.complaintId;
+
+try{
+const response=await fetch(`${API_BASE_URL}/complaints/${complaintId}/escalate?actorUserId=${HOD_USER_ID}`,{
+method:"POST"
+});
+
+if(!response.ok){
+const errorText = await response.text();
+throw new Error(errorText || "Could not escalate complaint");
+}
+
+card.remove();
+const remaining = document.querySelectorAll(".complaint-card").length;
+complaintCount.innerText=`${remaining} complaints`;
+showMessage(`Complaint #${complaintId} escalated to admin.`, "info");
+}catch(error){
+console.error(error);
+showMessage(error.message || "Could not escalate complaint.", "error");
+}
+}
+
+/* HOD REPLY */
+function addReply(btn){
+const card = btn.closest(".complaint-card");
+const input = card.querySelector(".reply-text");
+const complaintId = card.dataset.complaintId;
+
+if(input.value.trim()=="") return;
+
+fetch(`${API_BASE_URL}/complaints/${complaintId}/replies`,{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({
+actorUserId:HOD_USER_ID,
+message:input.value.trim()
+})
+})
+.then(async (response)=>{
+if(!response.ok){
+const errorText = await response.text();
+throw new Error(errorText || "Reply failed");
+}
+input.value="";
+showMessage("Reply added successfully.", "info");
+return loadComplaints();
+})
+.catch((error)=>{
+console.error(error);
+showMessage(error.message || "Could not add reply.", "error");
+});
+}
+
+async function deleteReply(complaintId, replyId){
+try{
+const response = await fetch(`${API_BASE_URL}/complaints/${complaintId}/replies/${replyId}?actorUserId=${HOD_USER_ID}`, {
+method:"DELETE"
+});
+
+if(!response.ok){
+const errorText = await response.text();
+throw new Error(errorText || "Could not delete reply");
+}
+
+showMessage("Reply deleted successfully.", "info");
+await loadComplaints();
+}catch(error){
+console.error(error);
+showMessage(error.message || "Could not delete reply.", "error");
+}
+}
+
+loadComplaints();
+</script>
+
+</body>
+</html>
